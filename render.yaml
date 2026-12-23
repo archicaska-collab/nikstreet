@@ -1,0 +1,15 @@
+# Render Blueprint: сайт и API работают одним сервисом (FastAPI отдаёт собранный React из frontend/dist)
+services:
+  - type: web
+    name: nikstreet
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ADMIN_LOGIN
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false   # пароль задаётся в панели Render при создании
